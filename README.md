@@ -27,8 +27,8 @@ Fine-tune how Geometry Dash celebrates new records. Edit the "NEW BEST!" banner 
 | Hide Popup | Bool | Skip displaying the banner entirely.
 
 ## Compatibility & Requirements
-- Built against Geode SDK `4.8.0`.
-- Targets Geometry Dash `2.2074` windows.
+- Built against Geode SDK `5.7.1`.
+- Targets Geometry Dash `2.2081` windows.
 - Requires the [Geode loader](https://docs.geode-sdk.org/getting-started/) or the CLI to install.
 
 ## Building from Source

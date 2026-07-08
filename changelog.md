@@ -1,3 +1,6 @@
+# 1.0.9
+- Updated for GD 2.2081 and Geode 5.7.1
+
 # 1.0.7
 - Small backend improvements
 
