@@ -1,18 +1,18 @@
 {
-	"geode": "4.8.0",
+	"geode": "6.2.0",
 	"gd": {
-		"win": "2.2074",
-		"android": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074"
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
 	},
 	"id": "snix.editnewbest",
 	"name": "Edit New Best!",
-	"version": "v1.0.8",
+	"version": "v1.1.0",
 	"developer": "Snix",
 	"description": " Move, scale, hide or change the duration of the 'New Best!' popup as you like!",
 	"links": {
-		"source": "https://github.com/xnzim/EditNewBest",
+		"source": "https://github.com/EspenJD/EditNewBest",
 		"community": "https://discord.gg/389pKvby2t"
 	},
 	"tags": [
@@ -50,8 +50,7 @@
 			"type": "float",
 			"default": 1.0,
 			"min": 0.1,
-			"max": 2.0,
-			"slider": true
+			"max": 2.0
 		},
 		"popup-duration": {
 			"name": "Popup Duration",
@@ -59,13 +58,12 @@
 			"type": "float",
 			"default": 1.5,
 			"min": 0.1,
-			"max": 10.0,
-			"slider": true
+			"max": 10.0
 		},
 		"custom-position-title": {
 			"type": "title",
 			"name": "Custom Positions",
-			"description": "Coordinates are screen pixels measured from the bottom-left corner."
+			"description": "Measured from the bottom-left corner to the middle of the popup. A 16:9 screen is 569 units wide and 320 high."
 		},
 		"use-custom-position": {
 			"name": "Use Custom Position",

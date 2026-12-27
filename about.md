@@ -16,14 +16,15 @@ Move the Geometry Dash "NEW BEST!" banner wherever you like, resize it, or hide 
 4. Adjust the sliders and toggles, then play again. The popup uses your new settings the next time it shows up.
 
 ## Settings Reference
-- **Popup Position**: Choose `Default`, `Top Left`, `Top Middle`, `Top Right`, `Bottom Left`, `Bottom Middle`, `Bottom Right`, or `Custom`.
-- **Custom X Position / Custom Y Position**: Available when the position is set to `Custom`. Coordinates are screen pixels measured from the bottom-left corner.
+- **Popup Position**: Choose `Default`, `Top Left`, `Top Middle`, `Top Right`, `Bottom Left`, `Bottom Middle` or `Bottom Right`.
+- **Use Custom Position**: Use the two coordinates below instead of the preset.
+- **Custom X Position / Custom Y Position**: Where the middle of the popup goes, measured from the bottom-left corner. A 16:9 screen is 569 units wide and 320 high.
 - **Hide Popup**: Toggle to disable the banner.
 - **Popup Scale**: Slider from 0.1x to 2.0x for shrinking or enlarging the popup.
 - **Popup Duration**: Slider that controls how many seconds the banner stays before shrinking away.
 
 ## Tips
-- If you move the popup off-screen, switch **Popup Position** back to `Default` to reset it.
+- If you move the popup off-screen, turn off **Use Custom Position** to get it back.
 - Short durations keep the feedback without interrupting gameplay flow.
 - Combining a smaller scale with a corner anchor makes room for high-visibility layouts.
 
