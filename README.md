@@ -5,7 +5,7 @@
 Fine-tune how Geometry Dash celebrates new records. Edit the "NEW BEST!" banner to match your overlay, keep it out of the way, or hide it entirely.
 
 ## Features
-- Position the banner in preset corners or keep the standard placement.
+- Position the banner in one of six presets or keep the standard placement.
 - Enter exact X/Y coordinates for a completely custom layout.
 - Scale the popup from discrete reminders to full-screen spotlights.
 - Shorten or extend how long the banner lingers before vanishing.
@@ -20,15 +20,16 @@ Fine-tune how Geometry Dash celebrates new records. Edit the "NEW BEST!" banner 
 ## Settings Reference
 | Setting | Type | What it controls |
 | --- | --- | --- |
-| Popup Position | Enum | Choose `Default`, `Top Left`, `Top Middle`, `Top Right`, `Bottom Left`, `Bottom Middle`, `Bottom Right`, or `Custom`.
-| Custom X / Custom Y | Float | Pixel coordinates when the position is `Custom`.
-| Popup Scale | Float | Resize the banner from 0.1× up to 2.0×.
-| Popup Duration | Float | Seconds before the popup shrinks away.
-| Hide Popup | Bool | Skip displaying the banner entirely.
+| Popup Position | Choice | `Default`, `Top Left`, `Top Middle`, `Top Right`, `Bottom Left`, `Bottom Middle` or `Bottom Right`. |
+| Hide Popup | Toggle | Skip displaying the banner entirely. |
+| Popup Scale | Number | Resize the banner from 0.1× up to 2.0×. |
+| Popup Duration | Number | Seconds before the popup shrinks away, from 0.1 to 10. |
+| Use Custom Position | Toggle | Use the coordinates below instead of Popup Position. |
+| Custom X / Custom Y Position | Number | Where the middle of the banner goes, measured from the bottom-left corner. A 16:9 screen is 569 units wide and 320 high. |
 
 ## Compatibility & Requirements
-- Built against Geode SDK `4.8.0`.
-- Targets Geometry Dash `2.2074` windows.
+- Geometry Dash `2.2091` on Windows, Android, macOS and iOS.
+- Geode `6.2.0` or newer.
 - Requires the [Geode loader](https://docs.geode-sdk.org/getting-started/) or the CLI to install.
 
 ## Building from Source
@@ -36,11 +37,10 @@ Fine-tune how Geometry Dash celebrates new records. Edit the "NEW BEST!" banner 
 # Assuming the Geode CLI is available
 geode build
 ```
-The entry point lives in `src/main.cpp`, where the mod hooks `PlayLayer::showNewBest` to reposition, scale, or hide the popup based on saved settings.
+The entry point lives in `src/main.cpp`, where the mod hooks `PlayLayer::showNewBest`, finds the popup the game has just added, and moves, scales, times or hides it.
 
 ## Repository Notes
-- `mod.json` describes the mod metadata, dependencies, and configurable settings.
-- `src/main.cpp` contains the PlayLayer hook and runtime behaviour tweaks.
+- `mod.json` describes the mod metadata and the settings.
 - `about.md` mirrors the in-game description shown to users.
 
 ## Helpful Links
