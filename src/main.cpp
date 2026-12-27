@@ -87,6 +87,14 @@ class $modify(EditNewBestPlayLayer, PlayLayer) {
         Ref<CCNode> m_popup;
     };
 
+    static void onModify(auto& self) {
+        // Runs right after the game's own code, before other mods can add nodes
+        // to the level or actions to the popup.
+        if (!self.setHookPriorityPost("PlayLayer::showNewBest", Priority::First)) {
+            log::warn("Could not set the priority of the PlayLayer::showNewBest hook");
+        }
+    }
+
     void showNewBest(bool newReward, int orbs, int diamonds, bool demonKey, bool noRetry, bool noTitle) {
         auto& popup = m_fields->m_popup;
         // With a long duration, the previous popup can still be there.
@@ -97,7 +105,8 @@ class $modify(EditNewBestPlayLayer, PlayLayer) {
 
         // The game keeps no pointer to the popup. It is the first plain node it added.
         auto const children = this->getChildrenExt();
-        auto const found = std::find_if(children.begin() + childrenBefore, children.end(), [](CCNode* node) {
+        auto const firstNew = children.begin() + std::min(childrenBefore, this->getChildrenCount());
+        auto const found = std::find_if(firstNew, children.end(), [](CCNode* node) {
             return exact_cast<CCNode*>(node) != nullptr;
         });
         if (found == children.end()) {
