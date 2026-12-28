@@ -20,7 +20,7 @@ Move the Geometry Dash "NEW BEST!" banner wherever you like, resize it, or hide 
 - **Use Custom Position**: Use the two coordinates below instead of the preset.
 - **Custom X Position / Custom Y Position**: Where the middle of the popup goes, measured from the bottom-left corner. A 16:9 screen is 569 units wide and 320 high.
 - **Hide Popup**: Toggle to disable the banner.
-- **Popup Scale**: Slider from 0.1x to 2.0x for shrinking or enlarging the popup.
+- **Popup Scale**: Slider from 0.1x to 2.0x for shrinking or enlarging the popup. Presets shrink oversized banners just enough to fit the screen.
 - **Popup Duration**: Slider that controls how many seconds the banner stays before shrinking away.
 
 ## Tips

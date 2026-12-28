@@ -46,7 +46,7 @@
 		},
 		"popup-scale": {
 			"name": "Popup Scale",
-			"description": "Adjust the size of the 'NEW BEST!' popup.",
+			"description": "Adjust the size of the 'NEW BEST!' popup. Presets shrink oversized banners just enough to fit the screen.",
 			"type": "float",
 			"default": 1.0,
 			"min": 0.1,

@@ -3,16 +3,16 @@
 
 #include <algorithm>
 #include <array>
-#include <cmath>
+#include <optional>
 #include <string>
 #include <string_view>
+
+#include "PopupLayout.hpp"
 
 using namespace geode::prelude;
 
 namespace {
 
-// Space between the popup and the sides of the screen.
-constexpr float kMargin = 40.f;
 constexpr float kShrinkSeconds = 0.15f;
 
 struct Preset {
@@ -36,38 +36,45 @@ T setting(std::string_view key) {
     return Mod::get()->getSettingValue<T>(key);
 }
 
-void moveToPreset(CCNode* popup, Preset const& preset) {
-    // The popup is a node without a size of its own, around which the game
-    // places the texts and icons. An anchor point would do nothing.
-    CCPoint min, max;
+popup_layout::Bounds visibleBounds(CCNode* popup) {
+    // Only the children have a size. The node origin need not be inside them.
+    std::optional<popup_layout::Bounds> bounds;
     for (auto child : popup->getChildrenExt()) {
+        if (!child->isVisible()) continue;
         auto const box = child->boundingBox();
-        min = ccp(std::min(min.x, box.getMinX()), std::min(min.y, box.getMinY()));
-        max = ccp(std::max(max.x, box.getMaxX()), std::max(max.y, box.getMaxY()));
+        if (!bounds) {
+            bounds = popup_layout::Bounds{box.getMinX(), box.getMinY(), box.getMaxX(), box.getMaxY()};
+            continue;
+        }
+        bounds->left = std::min(bounds->left, box.getMinX());
+        bounds->bottom = std::min(bounds->bottom, box.getMinY());
+        bounds->right = std::max(bounds->right, box.getMaxX());
+        bounds->top = std::max(bounds->top, box.getMaxY());
     }
-    auto const place = [scale = popup->getScale()](float side, float length, float start, float end) {
-        auto const lowest = kMargin - start * scale;
-        auto const highest = length - kMargin - end * scale;
-        // A popup too large for the margins loses the least in the middle.
-        return std::lerp(lowest, highest, lowest < highest ? side : 0.5f);
-    };
-    auto const screen = CCDirector::get()->getWinSize();
-    popup->setPosition({
-        place(preset.x, screen.width, min.x, max.x),
-        place(preset.y, screen.height, min.y, max.y),
-    });
+    return bounds.value_or(popup_layout::Bounds{});
 }
 
 void customize(CCNode* popup) {
-    popup->setScale(setting<float>("popup-scale"));
-
+    auto const scale = setting<float>("popup-scale");
     if (setting<bool>("use-custom-position")) {
-        popup->setPosition({setting<float>("custom-x-position"), setting<float>("custom-y-position")});
+        auto const place = popup_layout::custom(visibleBounds(popup), scale,
+            setting<float>("custom-x-position"), setting<float>("custom-y-position"));
+        popup->setScale(scale);
+        popup->setPosition({place.x, place.y});
     }
     else {
         auto const name = setting<std::string>("popup-position");
         auto const preset = std::ranges::find(kPresets, name, &Preset::name);
-        if (preset != kPresets.end()) moveToPreset(popup, *preset);
+        if (preset == kPresets.end()) {
+            popup->setScale(scale);
+        }
+        else {
+            auto const screen = CCDirector::get()->getWinSize();
+            auto const place = popup_layout::preset(visibleBounds(popup), scale,
+                screen.width, screen.height, preset->x, preset->y);
+            popup->setScale(place.scale);
+            popup->setPosition({place.x, place.y});
+        }
     }
 
     // Replaces the animation of the game, which has a fixed length.

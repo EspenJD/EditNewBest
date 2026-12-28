@@ -5,7 +5,7 @@
 Fine-tune how Geometry Dash celebrates new records. Edit the "NEW BEST!" banner to match your overlay, keep it out of the way, or hide it entirely.
 
 ## Features
-- Position the banner in one of six presets or keep the standard placement.
+- Position the banner in one of six presets or keep the standard placement. Presets shrink oversized banners just enough to fit the screen.
 - Enter exact X/Y coordinates for a completely custom layout.
 - Scale the popup from discrete reminders to full-screen spotlights.
 - Shorten or extend how long the banner lingers before vanishing.
